@@ -1,0 +1,112 @@
+﻿/* Import font Inter để giao diện nhìn đắt tiền */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #1890FF;
+  --bg-login: #F8FAFC;
+  --form-bg: #FFFFFF;
+  --text-main: #0F172A;
+  --text-sub: #64748B;
+}
+
+* { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+
+.login-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--bg-login);
+}
+
+/* Cột trái: Form */
+.login-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-form-box {
+  width: 100%;
+  max-width: 420px;
+  background: var(--form-bg);
+  padding: 36px;
+  border-radius: 22px; /* Bo góc lớn tạo độ hiện đại */
+  box-shadow: 0 18px 24px -8px rgba(0, 0, 0, 0.1), 0 10px 14px -10px rgba(0, 0, 0, 0.08);
+}
+
+.login-form-box h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.input-group {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 10px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(24, 144, 255, 0.15);
+}
+
+.login-button {
+  width: 100%;
+  padding: 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s ease;
+}
+
+.login-button:hover { background: #1677FF; transform: translateY(-1px); }
+
+/* Cột phải: Branding */
+.login-right {
+  flex: 1;
+  background: radial-gradient(circle at top right, #1890FF, #003a8c);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 40px;
+}
+
+.company-logo img {
+  width: 180px;
+  height: 180px;
+  border-radius: 32px;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.28);
+  margin-bottom: 34px;
+  transition: transform 0.3s ease;
+}
+
+.company-info h1 { font-size: 44px; margin-bottom: 14px; }
+.company-info p { opacity: 0.85; font-size: 17px; line-height: 1.7; }

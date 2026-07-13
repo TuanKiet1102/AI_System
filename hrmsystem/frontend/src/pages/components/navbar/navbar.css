@@ -1,0 +1,223 @@
+.thanhDieuHuong {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.thanhTrai,
+.thanhPhai {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nutMenuThanh {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  color: #1d4ed8;
+  font-size: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.nhomLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.khungAvatar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #f8fafc;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.khungAvatar:hover {
+  background: #eff6ff;
+}
+
+.avatar,
+.avatarLon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.avatarLon {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+
+.muiTenXuoi {
+  font-size: 14px;
+  color: #475569;
+}
+
+.menuNguoiDung {
+  position: absolute;
+  right: 24px;
+  top: 84px;
+  width: 240px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+  z-index: 30;
+}
+
+.dongAvatar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.chuChao {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.tenNhanVien {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.nutTaiKhoan,
+.nutDangXuat {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.nutTaiKhoan {
+  background: transparent;
+  border: 1px solid #dbeafe;
+  color: #1d4ed8;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.nutDangXuat {
+  border: 1px solid transparent;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.nutTaiKhoan:hover,
+.nutDangXuat:hover {
+  background: #dbeafe;
+}
+
+.hinhLogo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eff6ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hinhLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tenCongTy {
+  font-weight: 700;
+  font-size: 16px;
+  color: #1d4ed8;
+}
+
+.duongDan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.phanCach {
+  color: #9ca3af;
+}
+
+.hienTai {
+  color: #111827;
+  font-weight: 700;
+}
+
+.hanhDong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.iconArrow {
+  margin-left: 10px;
+}
+
+.menuNguoiDung {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  width: 260px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+  z-index: 30;
+}
+
+.nguoiDung {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.dangXuat {
+  border: none;
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}

@@ -1,0 +1,228 @@
+:root {
+    --bg-page: #F0F2F5;
+    --card-bg: #FFFFFF;
+    --primary: #1890FF;
+    --primary-dark: #096DD9;
+    --text-title: #262626;
+    --text-muted: #8C8C8C;
+    --border: #D9D9D9;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-page);
+    color: var(--text-title);
+}
+
+.cardtrang {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.tieudehanhdong {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.tieudehanhdong h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-title);
+}
+
+.nutthem {
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.nutthem:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.thanhloc {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.thanhloc input,
+.thanhloc select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--text-title);
+    font-size: 15px;
+}
+
+.thanhloc input::placeholder {
+    color: #9CA3AF;
+}
+
+.thanhloc input:focus,
+.thanhloc select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(24, 144, 255, 0.12);
+}
+
+.bangnhanvien {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 720px;
+}
+
+.bangnhanvien thead {
+    background: #F8FAFC;
+}
+
+.bangnhanvien th,
+.bangnhanvien td {
+    padding: 16px 14px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.bangnhanvien th {
+    color: #4B5563;
+    font-weight: 700;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.bangnhanvien td {
+    color: #374151;
+    border-bottom: 1px solid #F0F2F5;
+}
+
+.bangnhanvien tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.empty-row {
+    text-align: center;
+    padding: 28px 0;
+    color: #6B7280;
+}
+
+.nhantrangthai {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hoatdong {
+    background: #E6F4FF;
+    color: #096DD9;
+}
+
+.ngung {
+    background: #FFF1F0;
+    color: #CF1322;
+}
+
+.nutsua {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nutsua:hover {
+    background: rgba(24, 144, 255, 0.08);
+    border-color: var(--primary);
+}
+
+.phantrang-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.phantrang-container button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text-title);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.phantrang-container button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.phantrang-container button:not(:disabled):hover {
+    background: #F5F7FB;
+    transform: translateY(-1px);
+}
+
+.phantrang-container span {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+    .cardtrang {
+        padding: 24px;
+    }
+
+    .thanhloc {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .tieudehanhdong {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bangnhanvien {
+        min-width: auto;
+    }
+
+    .bangnhanvien th,
+    .bangnhanvien td {
+        padding: 12px 10px;
+    }
+}

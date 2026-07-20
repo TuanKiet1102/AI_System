@@ -8,29 +8,41 @@ class Nhanvien extends Model
 {
     protected $table = 'nhanvien';
     protected $guarded = [];
+    const CREATED_AT = 'createdat';
+    const UPDATED_AT = 'updatedat';
+    protected $fillable = [
+        'manhanvien',
+        'hoten',
+        'ngaysinh',
+        'gioitinh',
+        'dienthoai',
+        'cccd',
+        'phongbanid', 
+        'chucvuid',    
+        'luongcoban',
+        'hesoluong',
+        'trangthai',
+        'ngayvaolam',
+        'email',
+    ];
 
     public function phongban()
     {
         return $this->belongsTo(Phongban::class, 'phongbanid');
     }
+
     public function chucvu()
     {
         return $this->belongsTo(Chucvu::class, 'chucvuid');
     }
+
     public function taikhoan()
     {
         return $this->belongsTo(Taikhoan::class, 'taikhoanid');
     }
-    protected $fillable = [
-    'manhanvien',
-    'hoten',
-    'ngaysinh',
-    'gioitinh',
-    'dienthoai', // Đổi thành 'so_dien_thoai' nếu DB của bạn dùng dấu gạch dưới
-    'cccd',
-    'phongbanid',  // Đổi thành 'phong_ban_id' nếu DB dùng dấu gạch dưới
-    'chucvuid',    // Đổi thành 'chuc_vu_id' nếu DB dùng dấu gạch dưới
-    'luongcoban',
-    'trangthai'
-];
+
+    public function tamUngThang()
+    {
+        return $this->hasMany(TamUng::class, 'nhanvienid');
+    }
 }

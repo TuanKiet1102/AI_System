@@ -8,4 +8,6 @@ class Phucap extends Model
 {
     protected $table = 'phucap';
     protected $guarded = [];
+    const CREATED_AT = 'createdat';
+    const UPDATED_AT = 'updatedat';
 }

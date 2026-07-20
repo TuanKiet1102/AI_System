@@ -1,0 +1,9 @@
+flask==3.0.3
+requests==2.32.2
+numpy==2.5.0
+pillow==12.3.0
+opencv-python-headless==4.13.0.92
+mediapipe==0.10.35
+deepface==0.0.100
+faiss-cpu
+tf-keras

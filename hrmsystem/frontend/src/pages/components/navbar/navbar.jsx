@@ -1,9 +1,21 @@
 import React, { useState } from 'react';
 import { LogOut, User } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import './navbar.css';
 
 const Navbar = ({ sidebarCollapsed, onToggleSidebar }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  // Đọc thông tin tài khoản đăng nhập
+  const user = JSON.parse(localStorage.getItem('user'));
+  const userName = user ? user.tendangnhap : 'Người dùng';
+  const displayLetter = userName.charAt(0).toUpperCase();
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    navigate('/login');
+  };
 
   return (
     <header className="thanhDieuHuong">
@@ -26,24 +38,24 @@ const Navbar = ({ sidebarCollapsed, onToggleSidebar }) => {
             className="khungAvatar"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            <div className="avatarLon">F</div>
-            <span className="muiTenXuoi iconArrow">▾</span>
+            <div className="hinhdaidienlon">{displayLetter}</div>
+            <span className="muiTenXuoi bieutongmuitenavatar">▾</span>
           </button>
 
           {menuOpen && (
             <div className="menuNguoiDung">
               <div className="dongAvatar">
-                <div className="avatarLon">F</div>
+                <div className="hinhdaidienlon">{displayLetter}</div>
                 <div>
                   <div className="chuChao">Xin chào</div>
-                  <div className="tenNhanVien">f+ tên nhân viên</div>
+                  <div className="tenNhanVien">{userName}</div>
                 </div>
               </div>
               <button className="nutTaiKhoan">
                 <User size={18} />
                 Tài khoản
               </button>
-              <button className="nutDangXuat">
+              <button className="nutDangXuat" onClick={handleLogout}>
                 <LogOut size={18} />
                 Đăng xuất
               </button>

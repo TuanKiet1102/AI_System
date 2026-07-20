@@ -1,0 +1,251 @@
+/* CSS cho trang Cấu hình tham số hệ thống K&N (Phong cách Soft UI Cao cấp) */
+
+.tieude-cauhinh {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.tieude-cauhinh h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 6px 0;
+}
+
+.tieude-cauhinh p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Thanh điều hướng Tabs */
+.thanh-tab-cauhinh {
+    display: flex;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.tab-item {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    text-align: center;
+}
+
+.tab-item:hover {
+    color: #1e293b;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.tab-item.active {
+    color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+/* Biểu mẫu cấu hình */
+.form-cauhinh-caocap {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+}
+
+/* Lưới hiển thị các trường nhập liệu */
+.luoi-input-cauhinh {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+    animation: slideUpFade 0.3s ease-out;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 640px) {
+    .luoi-input-cauhinh {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Từng ô nhập liệu */
+.o-nhap-lieu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.o-nhap-lieu label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.o-nhap-lieu input[type="time"],
+.o-nhap-lieu input[type="text"],
+.o-nhap-lieu input[type="number"] {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14.5px;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.o-nhap-lieu input[type="time"]:focus,
+.o-nhap-lieu input[type="text"]:focus,
+.o-nhap-lieu input[type="number"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Nhóm nhập liệu có đơn vị đi kèm */
+.nhom-input-donvi {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.nhom-input-donvi:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.nhom-input-donvi input {
+    border: none !important;
+    border-radius: 0 !important;
+    flex: 1;
+    box-shadow: none !important;
+}
+
+.nhan-donvi {
+    padding: 10px 16px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    border-left: 1px solid #cbd5e1;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* Thanh hành động lưu cấu hình */
+.thanh-hanh-dong-cauhinh {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-action-outline {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-action-outline:hover {
+    background: #f8fafc;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+.btn-action-primary {
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+}
+
+.btn-action-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    filter: brightness(1.05);
+}
+
+.btn-action-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-action-primary:disabled,
+.btn-action-outline:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Trạng thái Loading */
+.loading-cauhinh {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
+}
+
+.spinner-cauhinh {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-cauhinh p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}

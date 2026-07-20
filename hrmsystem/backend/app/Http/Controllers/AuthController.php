@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     public function login(Request $request) {
-        $user = Taikhoan::where('tendangnhap', $request->tendangnhap)->first();
+        $user = Taikhoan::with(['nhanvien.chucvu', 'nhanvien.phongban'])
+            ->where('tendangnhap', $request->tendangnhap)
+            ->first();
 
         if (!$user || !Hash::check($request->matkhau, $user->matkhau)) {
             return response()->json(['message' => 'Sai thông tin đăng nhập'], 401);

@@ -1,17 +1,25 @@
 import React from 'react';
-import './dashboard.css'; // Nếu bạn muốn thêm style riêng
+import AdminDashboard from './admindashboard';
+import QuanlyDashboard from './quanlydashboard';
+import KetoanDashboard from './ketoandashboard';
+import NhanvienDashboard from './nhanviendashboard';
+import './dashboard.css';
 
 const Dashboard = () => {
-    return (
-        <div className="dashboard-content">
-            <h1>Bảng điều khiển</h1>
-            <div className="stats-container">
-                <div className="stat-card">Tổng nhân viên: 150</div>
-                <div className="stat-card">Phòng ban: 10</div>
-                <div className="stat-card">Chờ duyệt: 5</div>
-            </div>
-        </div>
-    );
+    const user = JSON.parse(localStorage.getItem('user'));
+    const vaitroid = user ? Number(user.vaitroid) : 4; // Mặc định là nhân viên (4) nếu chưa login
+
+    switch (vaitroid) {
+        case 1:
+            return <AdminDashboard />;
+        case 2:
+            return <QuanlyDashboard />;
+        case 3:
+            return <KetoanDashboard />;
+        case 4:
+        default:
+            return <NhanvienDashboard />;
+    }
 };
 
 export default Dashboard;

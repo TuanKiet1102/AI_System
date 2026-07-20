@@ -1,172 +1,225 @@
 .thanhBen {
-    width: 280px;
-    max-width: 280px;
-    min-height: 100vh;
-    background: #ffffff;
-    border-right: 1px solid #e6eaf0;
-    box-shadow: 2px 0 18px rgba(15, 23, 42, 0.08);
-    display: flex;
-    flex-direction: column;
-    padding: 26px 18px;
-    box-sizing: border-box;
-    overflow: hidden;
-    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 280px;
+  max-width: 280px;
+  flex-shrink: 0;
+  height: calc(100vh - 72px);
+  position: sticky;
+  top: 72px;
+  background: #ffffff;
+  border-right: 1px solid #e6eaf0;
+  box-shadow: 2px 0 18px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 26px 18px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom scrollbar for Sidebar */
+.thanhBen::-webkit-scrollbar {
+  width: 5px;
+}
+
+.thanhBen::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thanhBen::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.thanhBen::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 .thanhBen.thuNho {
-    width: 96px;
-    max-width: 96px;
-    padding-left: 18px;
-    padding-right: 18px;
+  width: 96px;
+  max-width: 96px;
+  padding-left: 18px;
+  padding-right: 18px;
 }
 
 .danhMuc {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .nutMenu,
-.nutMenuDrop {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    width: 100%;
-    min-width: 0;
-    padding: 14px 18px;
-    box-sizing: border-box;
-    background: #f8fafc;
-    border: 1px solid transparent;
-    border-radius: 16px;
-    color: #0f172a;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.22s ease, color 0.22s ease, padding 0.22s ease;
+.nutmenuthaxuong {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  background: #f8fafc;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  color: #0f172a;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .nutMenu:hover,
-.nutMenuDrop:hover,
+.nutmenuthaxuong:hover,
 .nutCon:hover {
-    background: #eff6ff;
-    color: #1d4ed8;
+  background: #f1f5f9;
+  color: var(--primary-color);
 }
 
-.activeMenu,
-.activeSubMenu,
-.nutMenuDrop.active {
-    background: #e0efff;
-    color: #1d4ed8;
-    border-color: #bfdbfe;
+.menuhoatdong,
+.menuconhoatdong,
+.nutmenuthaxuong.hoatdong {
+  background: #e2e8f0;
+  color: var(--primary-color);
+  border-color: var(--border-color);
 }
 
-.itemMenu {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.iconMenu,
-.iconNutCon {
-    width: 24px;
-    min-width: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 12px;
+.bieutuongmenu,
+.bieutuongcon {
+  width: 24px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
 }
 
 .chuMenu {
-    display: inline-flex;
-    align-items: center;
-    flex: 1 1 auto;
-    text-align: left;
-    min-width: 0;
-    max-width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: opacity 0.18s ease, width 0.18s ease;
-}
-
-.menuDropdown {
-    width: 100%;
-}
-
-.muiTen {
-    width: 18px;
-    height: 18px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: auto;
-    color: #475569;
-    transition: transform 0.25s ease, color 0.22s ease;
-}
-
-.muiTen.open {
-    transform: rotate(180deg);
-}
-
-.nutMenuDrop.active .muiTen,
-.nutMenuDrop:hover .muiTen {
-    color: #1d4ed8;
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 auto;
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .menuCon {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px 12px 12px;
-    margin-top: 4px;
-    background: #eef2ff;
-    border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  margin-top: 4px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
 }
 
 .nutCon {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    color: #334155;
-    text-decoration: none;
-    transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #475569;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .nutCon:hover {
-    background: #dbeafe;
-    color: #1d4ed8;
+  background: #e2e8f0;
+  color: var(--primary-color);
 }
 
-.thanhBen.thuNho .moTaUngDung,
 .thanhBen.thuNho .chuMenu,
 .thanhBen.thuNho .nutCon span:nth-child(2) {
-    opacity: 0;
-    width: 0;
-    max-width: 0;
-    overflow: hidden;
-    visibility: hidden;
-    pointer-events: none;
+  opacity: 0;
+  width: 0;
+  max-width: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .thanhBen.thuNho .nutMenu,
-.thanhBen.thuNho .nutMenuDrop {
-    justify-content: flex-start;
+.thanhBen.thuNho .nutmenuthaxuong {
+  padding: 14px 0;
+  justify-content: center;
 }
 
-.thanhBen.thuNho .chuMenu,
-.thanhBen.thuNho .nutCon span:nth-child(2) {
-    transition-delay: 0s;
+.thanhBen.thuNho .bieutuongmenu {
+  margin-right: 0;
 }
 
 .thanhBen.thuNho .menuCon {
-    position: absolute;
-    left: 96px;
-    top: 0;
-    min-width: 220px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  position: absolute;
+  left: 96px;
+  top: 0;
+  min-width: 220px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  z-index: 100;
 }
 
-.thanhBen.thuNho .itemMenu {
-    position: relative;
+.mucmenu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
+
+.menuthaxuong {
+  width: 100%;
+}
+
+.mucmenu.thuNho {
+  position: relative;
+}
+
+.bieutongmuiten {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: #475569;
+  transition: transform 0.25s ease;
+}
+
+.bieutongmuiten.mo {
+  transform: rotate(180deg);
+}
+
+/* Styling for nested dropdowns in Sidebar */
+.nested-dropdown {
+  margin-left: 0;
+  width: 100%;
+}
+
+.nested-button {
+  background: transparent !important;
+  border: none !important;
+  padding: 12px 14px !important;
+  border-radius: 14px !important;
+  color: #475569 !important;
+  font-weight: 500 !important;
+}
+
+.nested-button:hover {
+  background: #e2e8f0 !important;
+  color: var(--primary-color) !important;
+}
+
+.nested-button.hoatdong {
+  color: var(--primary-color) !important;
+  font-weight: 600 !important;
+}
+
+.nested-menu-con {
+  padding-left: 16px !important;
+  margin-top: 2px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  border-left: 1px dashed #cbd5e1 !important;
+  margin-left: 24px !important;
+  gap: 4px !important;
+}
+

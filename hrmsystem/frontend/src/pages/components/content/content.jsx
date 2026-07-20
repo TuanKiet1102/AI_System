@@ -4,8 +4,8 @@ import './content.css';
 
 const Content = () => {
   return (
-    <main className="main-content">
-      <div className="card">
+    <main className="phannoidung">
+      <div className="khungphu">
         <Outlet />
       </div>
     </main>

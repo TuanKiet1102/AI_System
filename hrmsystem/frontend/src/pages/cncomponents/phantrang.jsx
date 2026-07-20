@@ -1,6 +1,6 @@
 const PhanTrang = ({ trangHienTai, tongSoTrang, onTrangChange }) => {
     return (
-        <div className="phantrang-container">
+        <div className="khungphantrang">
             <button 
                 disabled={trangHienTai === 1} 
                 onClick={() => onTrangChange(trangHienTai - 1)}

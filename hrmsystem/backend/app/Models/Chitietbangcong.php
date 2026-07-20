@@ -8,6 +8,7 @@ class Chitietbangcong extends Model
 {
     protected $table = 'chitietbangcong';
     protected $guarded = [];
+    public $timestamps = false;
 
     public function bangcongthang()
         {

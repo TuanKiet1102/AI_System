@@ -1,111 +1,825 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ================================================= */
+/* 0. BIẾN MÀU & THIẾT LẬP TOÀN CỤC                   */
+/* ================================================= */
 :root {
-  --color-primary: #1890FF;
-  --color-background: #F0F2F5;
-  --color-surface: #FFFFFF;
-  --color-text-title: #262626;
-  --color-text-body: #8c8c8c;
-  --color-border: rgba(0, 0, 0, 0.08);
-  --color-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --radius-card: 12px;
-  --spacing-card: 24px;
-  --font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  /* Hệ màu chủ đạo doanh nghiệp K&N */
+  --mau-nen-chinh: #f4f6f9;
+  --mau-chu-dao: #1e3a8a;       /* Xanh thẫm */
+  --mau-phu-tro: #3b82f6;       /* Xanh công nghệ */
+  --mau-chu-chuandang: #334155;
+  --mau-trang: #ffffff;
+  --mau-thanhcong: #10b981;     /* Xanh lá */
+  --mau-canhbao: #f59e0b;       /* Vàng cam */
+  --mau-nguyhiem: #ef4444;      /* Đỏ */
 
-  font: 18px/1.6 var(--font-family);
-  letter-spacing: 0.18px;
-  color: var(--color-text-body);
-  background: var(--color-background);
-  color-scheme: light;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Ánh xạ sang các biến cũ để tương thích ngược */
+  --primary-color: var(--mau-chu-dao);
+  --primary-hover: #1d4ed8;
+  --success-color: var(--mau-thanhcong);
+  --success-hover: #059669;
+  --danger-color: var(--mau-nguyhiem);
+  --danger-hover: #dc2626;
+  --bg-main: var(--mau-nen-chinh);
+  --bg-card: var(--mau-trang);
+  --border-color: #e2e8f0;
+  --text-main: var(--mau-chu-chuandang);
+  --text-muted: #64748b;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --color-primary: var(--primary-color);
+  --color-background: var(--bg-main);
+  --color-surface: var(--bg-card);
+  --color-text-title: var(--text-main);
+  --color-text-body: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  --radius-card: 16px;
+  --font-family: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--color-background);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
-  margin: 0 auto;
-  box-sizing: border-box;
-  background: var(--color-background);
-  max-width: 100%;
-  text-align: center;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
 
-.btn-primary {
+/* ================================================= */
+/* 1. LAYOUT KHUNG CHÍNH (mainlayout.jsx)            */
+/* ================================================= */
+.khunglayout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--color-background);
+}
+
+.thanThe {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  padding: 0 24px 24px 0;
+  gap: 24px;
+}
+
+/* ================================================= */
+/* 3. TRANG DANH SÁCH (danhsachnhanvien.jsx,         */
+/*    danhsachphongban.jsx, danhsachchucvu.jsx)      */
+/* ================================================= */
+.cardtrang {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  margin: 20px;
+  box-shadow: var(--color-shadow);
+  text-align: left;
+}
+
+.tieudehanhdong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.tieudehanhdong h2 {
+  font-size: 22px;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.bangnhanvien {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.bangnhanvien th,
+.bangnhanvien td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.bangnhanvien th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bangnhanvien tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.bangnhanvien tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.dongtrong {
+  text-align: center !important;
+  color: var(--text-muted);
+  padding: 40px !important;
+  font-weight: 500;
+  background-color: #ffffff !important;
+}
+
+.nutthem {
+  background-color: var(--success-color);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nutthem:hover {
+  background-color: var(--success-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.15);
+}
+
+.nutsua {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nutsua:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.nhantrangthai {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.nhantrangthai.hoatdong {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.nhantrangthai.ngung {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.tenphongbanlink {
+  cursor: pointer;
+  color: var(--primary-color);
+  font-weight: 600;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.tenphongbanlink:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  background-color: #f1f5f9;
+}
+
+
+/* ================================================= */
+/* 4. BỘ LỌC TÌM KIẾM DÙNG CHUNG (bolocnhanvien.jsx)  */
+/* ================================================= */
+.thanhloc {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.thanhloc input,
+.thanhloc select {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  min-width: 200px;
+}
+
+.thanhloc input:focus,
+.thanhloc select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.08);
+}
+
+
+/* ================================================= */
+/* 5. PHÂN TRANG DÙNG CHUNG (phantrang.jsx)          */
+/* ================================================= */
+.khungphantrang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.khungphantrang button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: #ffffff;
+  color: var(--text-main);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+}
+
+.khungphantrang button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.khungphantrang button:not(:disabled):hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.khungphantrang span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+
+/* ================================================= */
+/* 6. POPUP MODAL (themnhanvien.jsx, suanhanvien.jsx, */
+/*    themphongban.jsx, suaphongban.jsx,             */
+/*    themchucvu.jsx, suachucvu.jsx)                 */
+/* ================================================= */
+.phunenmo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  overflow-y: auto;
+  z-index: 9999;
+}
+
+.noidungmodal {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 40px;
+}
+
+.noidungmodal h2 {
+  font-size: 20px;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-weight: 700;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.themnhanvienbody h3,
+.suanhanvienbody h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 6px;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.luoiform {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+  width: 100%;
+}
+
+.luoiform label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.rongtoanbo {
+  grid-column: span 2;
+}
+
+.oform {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.oform:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.08);
+}
+
+.nhomform {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.nhanruong {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.hanhdongmodal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  margin-top: 28px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 18px;
+}
+
+.hanhdongmodal button {
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.nutchinh {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.nutchinh:hover {
+  background-color: var(--success-hover);
+  transform: translateY(-1px);
+}
+
+.nutphu {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.nutphu:hover {
+  background-color: #cbd5e1;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.loiform,
+.loichung {
+  background-color: #fee2e2;
+  color: var(--danger-color);
+  padding: 12px 16px;
+  border-radius: 8px;
+  width: 100%;
+  margin-bottom: 18px;
+  border: 1px solid #fecaca;
+  font-weight: 600;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.chuloi {
+  color: var(--danger-color) !important;
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.oform.loinhap {
+  border-color: var(--danger-color) !important;
+  background-color: #fff8f8 !important;
+}
+
+
+/* ================================================= */
+/* 7. KHU VỰC CHỤP ẢNH & WEBCAM (anhkhuonmat.jsx)    */
+/* ================================================= */
+.khusuaanh {
+  width: 100%;
+}
+
+.luoianh6goc {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.khunganhgoc {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  position: relative;
+  text-align: center;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.khunganhgoc:hover {
+  transform: translateY(-1px);
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.khunganhgoc span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.bocanh {
+  position: relative;
+  width: 100%;
+  height: 110px;
+  background-color: #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bocanh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nutxoaanh {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--danger-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 5;
+}
+
+.nutxoaanh:hover {
+  background: var(--danger-hover);
+  transform: scale(1.1);
+}
+
+.khungtrong {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.khungtrong:hover {
+  background-color: #f0f9ff;
+  border-color: #3b82f6;
+}
+
+.nutsmallchup {
+  font-size: 11px;
+  padding: 6px 10px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nutsmallchup:hover {
+  background: var(--primary-hover);
+}
+
+.nutchuplientuc {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-primary);
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--primary-color);
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  padding: 12px 20px;
   font-weight: 600;
+  font-size: 13px;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition: all 0.2s ease;
+  width: 100%;
+  margin-bottom: 12px;
 }
 
-.btn-primary:hover {
-  background: #1577e0;
+.nutchuplientuc:hover {
+  background: var(--primary-hover);
 }
 
-.btn-primary:active {
-  transform: translateY(1px);
+.phuwebcam {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.khungpopupwebcam {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 24px;
+  width: 95%;
+  max-width: 680px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.daupopupwebcam {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 12px;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+
+.daupopupwebcam h4 {
   margin: 0;
+  font-size: 16px;
+  font-weight: 700;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+.noidungpopupwebcam {
+  display: flex;
+  gap: 20px;
+}
+
+.phanquaywebcam {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.phanquaywebcam video {
+  border-radius: 10px;
+  border: 2px solid #334155;
+  background: #000;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.phanhongdanwebcam {
+  flex: 0.8;
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phanhongdanwebcam h5 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.buocchupgoc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.buocchupgoc.hoatdong {
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.buocchupgoc.hoanthanh {
+  color: #10b981;
+}
+
+.buocchupgoc.chomay {
+  color: #64748b;
+}
+
+.bieutongbuoc {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  border: 1px solid currentColor;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.buocchupgoc.hoatdong .bieutongbuoc {
+  background: #ffffff;
+  color: var(--primary-color);
+  border-color: #ffffff;
+}
+
+.chanpopupwebcam {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #334155;
+  padding-top: 16px;
+}
+
+.popupwebcamdonle {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 16px;
+  width: 95%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+/* ================================================= */
+/* 8. NHÂN VIÊN PHÒNG BAN INLINE (danhsachnhanvienpb) */
+/* ================================================= */
+.bolocinlinepb .thanhloc select:first-of-type {
+  display: none;
+}
+
+
+/* ================================================= */
+/* 9. GIAO DIỆN TƯƠNG THÍCH (RESPONSIVE)              */
+/* ================================================= */
+@media (max-width: 1024px) {
+  .phunenmo {
+    padding: 20px 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .noidungmodal {
+    padding: 20px;
+  }
+  .luoiform {
+    grid-template-columns: 1fr;
+  }
+  .rongtoanbo {
+    grid-column: span 1;
+  }
+  .noidungpopupwebcam {
+    flex-direction: column;
+  }
+}
+
+/* ================================================= */
+/* 10. ĐỒNG BỘ CSS K&N COMPANY SYSTEM               */
+/* ================================================= */
+.bangchuan {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.bangchuan th {
+  background-color: var(--mau-chu-dao) !important;
+  color: var(--mau-trang) !important;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px 16px;
+}
+
+.bangchuan td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.bangchuan tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.bangchuan tbody tr:hover {
+  background-color: rgba(59, 130, 246, 0.08) !important;
+}
+
+.nut-hanhdong {
+  background-color: var(--mau-chu-dao);
+  color: var(--mau-trang);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nut-hanhdong:hover {
+  background-color: var(--mau-phu-tro);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.nut-hanhdong:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.1);
 }

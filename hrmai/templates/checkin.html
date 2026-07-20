@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HRM-AI {{ action_label }}</title>
+    <!-- Import file CSS giao dien dep da tach -->
+    <link rel="stylesheet" href="/static/css/giaodien.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="card header">
+        <h1>May cham cong nhan dien khuon mat</h1>
+        <p>He thong mo camera, quet khuon mat thoi gian thuc va gui anh nhan dien ve API de {{ action_label }}.</p>
+      </div>
+      
+      <div class="card video-panel">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+        
+        <!-- Hieu ung laser scan dong -->
+        <div class="scan-line"></div>
+        
+        <!-- Khung dinh vi bon goc -->
+        <div class="target-box">
+          <div class="target-corner tc-tl"></div>
+          <div class="target-corner tc-tr"></div>
+          <div class="target-corner tc-bl"></div>
+          <div class="target-corner tc-br"></div>
+        </div>
+        
+        <div class="camera-controls">
+          <button id="toggleCameraBtn" type="button">Tat camera</button>
+        </div>
+        
+        <div class="status-bar">
+          <div class="status-info">
+            <p id="statusTitle" class="status-title">Dang tai model nhan dien...</p>
+            <small id="statusDetail" class="status-detail">Vui long cho phep truy cap camera de bat dau quet.</small>
+          </div>
+          <span id="statusBadge" class="badge warning">Khoi tao</span>
+        </div>
+      </div>
+      
+      <div class="card action-row">
+        <p class="note">Dam bao goc mat ro, du sang va chi xuat hien 1 nguoi trong khung.</p>
+      </div>
+    </div>
+
+    <!-- Import Face API JS tu CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    
+    <!-- Dinh nghia cac bien hanh dong de nhandien.js nhan dien -->
+    <script>
+      window.ACTION_TYPE = "{{ action }}";
+      window.ACTION_LABEL = "{{ action_label }}";
+    </script>
+    
+    <!-- Import file logic JavaScript da tach -->
+    <script src="/static/js/nhandien.js"></script>
+  </body>
+</html>

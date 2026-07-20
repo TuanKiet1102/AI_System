@@ -32,12 +32,46 @@ class NhanVienController extends Controller
             $query->where('chucvuid', $request->chucvuid);
         }
 
-        return response()->json($query->get());
+        $nhanviens = $query->get()->map(function ($nv) {
+            $maNV = $nv->manhanvien;
+            $gocAnh = ['F', 'F2', 'L', 'R', 'U', 'D'];
+            $photos = [];
+            foreach ($gocAnh as $goc) {
+                $path = 'imagenhanvien/' . $maNV . '/' . $maNV . '_' . $goc . '.jpg';
+                if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+                    $photos[] = $maNV . '/' . $maNV . '_' . $goc . '.jpg';
+                } else {
+                    $photos[] = null;
+                }
+            }
+            $nv->anh_co_san = $photos;
+            return $nv;
+        });
+
+        return response()->json($nhanviens);
     }
     public function getFilters() {
-    return response()->json([
-        'phongban' => \App\Models\Phongban::all(),
-        'chucvu' => \App\Models\Chucvu::all()
-    ]);
-}
+        return response()->json([
+            'phongban' => \App\Models\Phongban::all(),
+            'chucvu' => \App\Models\Chucvu::all()
+        ]);
+    }
+
+    public function destroy(Request $request, $id)
+    {
+        $this->checkRole($request, [1]);
+
+        $nhanVien = Nhanvien::findOrFail($id);
+        
+        // Dọn dẹp thư mục ảnh khuôn mặt của nhân viên
+        $maNV = $nhanVien->manhanvien;
+        $directory = 'imagenhanvien/' . $maNV;
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($directory)) {
+            \Illuminate\Support\Facades\Storage::disk('public')->deleteDirectory($directory);
+        }
+
+        $nhanVien->delete();
+
+        return response()->json(['message' => 'Xóa nhân viên thành công']);
+    }
 }

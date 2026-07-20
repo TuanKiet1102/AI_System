@@ -1,8 +1,14 @@
 import { useState, useEffect } from 'react';
-import { getNhanVien, getDanhMuc } from './nhanvienservice';
+import axios from 'axios';
+import { getNhanVien, getDanhMuc } from '../nhanvien/dichvunhanvien';
 import PhanTrang from '../cncomponents/phantrang';
-import ThemNhanVien from './chucnang/themnhanvien';
-import './danhsachnhanvien.css';
+import BoLocNhanVien from '../cncomponents/bolocnhanvien';
+import ThemNhanVien from '../nhanvien/chucnang/themnhanvien';
+import SuaNhanVien from '../nhanvien/chucnang/suanhanvien';
+import { useDeleteAdmin } from '../cncomponents/deleteadmin';
+
+
+const API_URL = 'http://127.0.0.1:8000/api';
 
 const DanhSachNhanVien = () => {
     const [nhanViens, setNhanViens] = useState([]);
@@ -10,7 +16,12 @@ const DanhSachNhanVien = () => {
     const [danhMuc, setDanhMuc] = useState({ phongBan: [], chucVu: [] });
     const [trangHienTai, setTrangHienTai] = useState(1);
     const [showModal, setShowModal] = useState(false);
-    const dongMoiTrang = 5;
+    const [showSuaModal, setShowSuaModal] = useState(false);
+    const [selectedNhanVien, setSelectedNhanVien] = useState(null);
+    const dongMoiTrang = 10;
+
+    // Sử dụng custom hook để lắng nghe tổ hợp phím tắt Ctrl + Shift + D mở khóa chức năng xóa
+    const isXoaDuoc = useDeleteAdmin();
 
     const chiSoCuoi = trangHienTai * dongMoiTrang;
     const chiSoDau = chiSoCuoi - dongMoiTrang;
@@ -35,6 +46,18 @@ const DanhSachNhanVien = () => {
         loadDanhMuc();
     }, []);
 
+    const handleDeleteNhanVien = async (id) => {
+        if (window.confirm("Bạn có chắc chắn muốn xóa nhân viên này khỏi hệ thống không? Hành động này sẽ dọn dẹp cả dữ liệu ảnh xác thực.")) {
+            try {
+                await axios.delete(`${API_URL}/nhanvien/xoa/${id}`);
+                alert("Xóa nhân viên thành công!");
+                loadNhanVien();
+            } catch (err) {
+                alert(err?.response?.data?.message || "Xóa nhân viên thất bại!");
+            }
+        }
+    };
+
     return (
         <div className="cardtrang">
             <div className="tieudehanhdong">
@@ -48,28 +71,23 @@ const DanhSachNhanVien = () => {
                     danhMuc={danhMuc}
                 />
             )}
-
-            <div className="thanhloc">
-                <input
-                    placeholder="Tìm theo tên hoặc mã NV..."
-                    value={filters.search}
-                    onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+            {showSuaModal && selectedNhanVien && (
+                <SuaNhanVien
+                    nhanVienData={selectedNhanVien}
+                    onClose={() => {
+                        setShowSuaModal(false);
+                        setSelectedNhanVien(null);
+                    }}
+                    refreshData={loadNhanVien}
+                    danhMuc={danhMuc}
                 />
+            )}
 
-                <select onChange={(e) => setFilters({ ...filters, phongbanid: e.target.value })} value={filters.phongbanid}>
-                    <option value="">Tất cả phòng ban</option>
-                    {danhMuc.phongBan.map((pb) => (
-                        <option key={pb.id} value={pb.id}>{pb.tenphongban}</option>
-                    ))}
-                </select>
-
-                <select onChange={(e) => setFilters({ ...filters, chucvuid: e.target.value })} value={filters.chucvuid}>
-                    <option value="">Tất cả chức vụ</option>
-                    {danhMuc.chucVu.map((cv) => (
-                        <option key={cv.id} value={cv.id}>{cv.tenchucvu}</option>
-                    ))}
-                </select>
-            </div>
+            <BoLocNhanVien 
+                filters={filters} 
+                setFilters={setFilters} 
+                danhMuc={danhMuc} 
+            />
 
             <table className="bangnhanvien">
                 <thead>
@@ -100,7 +118,24 @@ const DanhSachNhanVien = () => {
                                     </span>
                                 </td>
                                 <td>
-                                    <button className="nutsua">Sửa</button>
+                                    <button
+                                        className="nutsua"
+                                        onClick={() => {
+                                            setSelectedNhanVien(nv);
+                                            setShowSuaModal(true);
+                                        }}
+                                    >
+                                        Sửa
+                                    </button>
+                                    {isXoaDuoc && (
+                                        <button
+                                            className="nutsua"
+                                            style={{ backgroundColor: 'var(--danger-color)', marginLeft: '10px' }}
+                                            onClick={() => handleDeleteNhanVien(nv.id)}
+                                        >
+                                            Xóa
+                                        </button>
+                                    )}
                                 </td>
                             </tr>
                         ))
